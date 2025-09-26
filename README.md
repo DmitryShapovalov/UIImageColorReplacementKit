@@ -16,7 +16,7 @@ A Swift library for UIImage that provides intelligent color replacement using HS
 ### Manual Installation
 
 1. Copy the following files to your project:
-   - `UIImage+ColorReplacement.swift` (or integrate the extension code)
+   - `ColorReplacement.swift` (or integrate the extension code)
    - Required structures: `HSV`, `RGBA32`, and `UIColor` extensions
 
 ### Swift Package Manager
@@ -35,7 +35,8 @@ dependencies: [
 import UIKit
 
 let originalImage = UIImage(named: "your-image")!
-let newImage = originalImage.replaceColor(
+let newImage = ColorReplacementKit.replaceColor(
+    in: originalImage,
     fromColor: UIColor.blue,
     to: UIColor.red
 )
@@ -44,7 +45,8 @@ let newImage = originalImage.replaceColor(
 ### Advanced Usage with Custom Tolerances
 
 ```swift
-let preciseReplacement = originalImage.replaceColor(
+let preciseReplacement = ColorReplacementKit.replaceColor(
+    in: originalImage,
     fromColor: UIColor.fromHex("#8884FF"),
     to: UIColor.systemGreen,
     hueTolerance: 0.02,        // Very precise hue matching
@@ -60,7 +62,8 @@ struct ContentView: View {
     var body: some View {
         VStack {
             if let originalImage = UIImage(named: "sample-image"),
-               let modifiedImage = originalImage.replaceColor(
+               let modifiedImage = ColorReplacementKit.replaceColor(
+                   in: originalImage,
                    fromColor: UIColor.blue,
                    to: UIColor.red
                ) {
